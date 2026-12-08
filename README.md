@@ -50,7 +50,7 @@ Itâ€™s designed for developers who want to **build hyper-casual games** quicklyâ
 
 ### Player Controls
 - Move with **WASD** or the **arrow keys** (camera-relative).
-- Jump with the **left mouse button**.
+- Jump with the **Space bar**.
 - The project-owned Input Actions asset is `Assets/Input/RunnerPlayerActions.inputactions`.
 - In `Level1`, the active `Player` uses `PlayerInputHandler` and the Game Creator Character movement/jump systems; the automatic patrol route is disabled. To use the handler on another Game Creator Character, add `PlayerInputHandler` and assign `RunnerPlayerActions` to its **Actions Asset** field.
 
