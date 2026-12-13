@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: core.general
   m_EditorClassIdentifier: 
   m_Repository:
-    rid: 7699741922651537408
+    rid: 267820339605798912
   references:
     version: 2
     RefIds:
-    - rid: 7699741922651537408
+    - rid: 267820339605798912
       type: {class: GeneralRepository, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
       data:
         m_Audio:

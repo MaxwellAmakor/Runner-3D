@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: core.welcome
   m_EditorClassIdentifier: 
   m_Repository:
-    rid: 7699741922651537409
+    rid: 267820339605798913
   references:
     version: 2
     RefIds:
-    - rid: 7699741922651537409
+    - rid: 267820339605798913
       type: {class: WelcomeRepository, ns: GameCreator.Runtime.Common, asm: GameCreator.Runtime.Core}
       data:
         m_OpenOnStartup: 1
