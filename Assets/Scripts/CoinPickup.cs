@@ -51,7 +51,7 @@ public sealed class CoinPickup : MonoBehaviour
             return;
         }
 
-        score.AddPoints(points);
+        score.CollectCoin(points);
         collected = true;
         SetPickupVisible(false);
     }
@@ -64,11 +64,15 @@ public sealed class CoinPickup : MonoBehaviour
 
         for (int i = 0; i < renderers.Length; i++)
         {
+            if (renderers[i] == null) continue;
+
             renderers[i].enabled = rendererDefaults[i];
         }
 
         for (int i = 0; i < colliders.Length; i++)
         {
+            if (colliders[i] == null) continue;
+
             colliders[i].enabled = colliderDefaults[i];
         }
     }
@@ -94,11 +98,15 @@ public sealed class CoinPickup : MonoBehaviour
     {
         for (int i = 0; i < renderers.Length; i++)
         {
+            if (renderers[i] == null) continue;
+
             renderers[i].enabled = visible && rendererDefaults[i];
         }
 
         for (int i = 0; i < colliders.Length; i++)
         {
+            if (colliders[i] == null) continue;
+
             colliders[i].enabled = visible && colliderDefaults[i];
         }
     }
