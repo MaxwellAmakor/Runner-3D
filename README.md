@@ -58,6 +58,17 @@ Itâ€™s designed for developers who want to **build hyper-casual games** quicklyâ
 - Distance traveled = higher score  
 - Score resets after game over  
 
+### Gameplay Object Scripts
+
+These scripts are in `Assets/Scripts` and use the Game Creator `Character.IsPlayer` flag, so the player does not need a `Player` tag.
+
+1. Add `RunnerScore` to the same GameObject as the Game Creator `Character` marked as the player. Its `CurrentScore` resets when the scene reloads; use its `On Score Changed` event to update UI.
+2. Add `CoinPickup` to each coin and enable **Is Trigger** on its collider. Set its point value in the Inspector. It awards points, then disables its renderers and colliders instead of destroying the coin. Add `RunnerScore` to the player first.
+3. If using the existing `Coins.prefab`, disable its Game Creator destroy-on-pickup action when adding `CoinPickup`; otherwise that action will still destroy the collected coin.
+4. Add `RunnerHazard` to an obstacle with a trigger collider. Entering it with the player restarts the active scene; that scene must be in Build Settings.
+
+Collected coins restore their original renderer and collider states when their GameObject is re-enabled. If a track tile is moved while it remains active, call `ResetPickup()` on its coin components after moving it. This branch has no project-owned tile-recycling script to call that method automatically.
+
 ### Ads Integration
 Configure your Ad IDs and show interstitial ads:  
 ```csharp

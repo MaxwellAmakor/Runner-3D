@@ -9,6 +9,7 @@ public class EndlessTrackGenerator : MonoBehaviour
     [SerializeField] private float tileLength = 30f;
     [SerializeField] private int tilesAhead = 4;
     [SerializeField] private int tilesBehind = 2;
+    [SerializeField, Min(0)] private int safeTilesAtStart = 2;
     [SerializeField] private GameObject[] obstaclePrefabs;
 
     private readonly Queue<Transform> tiles = new Queue<Transform>();
@@ -27,9 +28,12 @@ public class EndlessTrackGenerator : MonoBehaviour
             return;
         }
 
-        if (tileLength <= 0f || tilesAhead < 0 || tilesBehind < 0)
+        if (tileLength <= 0f || tilesAhead < 0 || tilesBehind < 0 ||
+            safeTilesAtStart < 0)
         {
-            Debug.LogError("Tile Length must be positive; tile counts cannot be negative.", this);
+            Debug.LogError(
+                "Tile Length must be positive; tile counts and Safe Tiles At Start cannot be negative.",
+                this);
             enabled = false;
             return;
         }
@@ -64,7 +68,12 @@ public class EndlessTrackGenerator : MonoBehaviour
                 tilePrefab, position, trackStart.rotation, transform);
 
             tiles.Enqueue(tile.transform);
-            SpawnObstacle(tile.transform);
+            bool isSafeStartTile =
+                i >= tilesBehind && i - tilesBehind < safeTilesAtStart;
+            if (!isSafeStartTile)
+            {
+                SpawnObstacle(tile.transform);
+            }
         }
     }
 
@@ -80,6 +89,8 @@ public class EndlessTrackGenerator : MonoBehaviour
             position.z = nextTileZ;
             oldestTile.position = position;
 
+            foreach (CoinPickup pickup in oldestTile.GetComponentsInChildren<CoinPickup>(true))
+    pickup.ResetPickup();
             SpawnObstacle(oldestTile);
 
             tiles.Enqueue(oldestTile);
@@ -121,8 +132,8 @@ public class EndlessTrackGenerator : MonoBehaviour
         GameObject obstacle = Instantiate(
             obstaclePrefabs[obstacleIndex],
             spawnPoint.position,
-            spawnPoint.rotation,
-            tile);
+            spawnPoint.rotation);
+        obstacle.transform.SetParent(tile, true);
 
         spawnedObstacles[tile] = obstacle;
     }
